@@ -10,7 +10,8 @@ bin/
 gateway_collector
 gateway_uploader
 gatewayctl
-test_*
+bin/test_*
+!tests/*.c
 
 # Runtime SQLite / WAL / IPC / Logs
 *.db
