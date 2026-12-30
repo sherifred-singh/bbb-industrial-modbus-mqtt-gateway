@@ -1,0 +1,16 @@
+[Unit]
+Description=BeagleBone Industrial Modbus RTU Collector Daemon
+After=local-fs.target
+Wants=local-fs.target
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir -p /var/lib/bbb-gateway
+ExecStart=/usr/local/bin/gateway_collector -d /dev/ttyS1 -b 9600 -s /var/lib/bbb-gateway/telemetry.db -p 500 -n 4
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

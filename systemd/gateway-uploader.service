@@ -1,0 +1,15 @@
+[Unit]
+Description=BeagleBone Industrial MQTT QoS1 Backlog Uploader Daemon
+After=network-online.target gateway-collector.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/gateway_uploader -s /var/lib/bbb-gateway/telemetry.db -h 127.0.0.1 -P 1883 -t bbb/gateway/telemetry
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

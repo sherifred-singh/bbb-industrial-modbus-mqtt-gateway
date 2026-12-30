@@ -1,0 +1,32 @@
+name: Embedded Linux Edge Gateway CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test-and-cross-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Host & ARMv7-A Cross-Compile Toolchains
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y gcc gcc-arm-linux-gnueabihf make
+
+      - name: Build Host Binaries & Run All Edge-Case Test Suites
+        run: |
+          make clean
+          make
+          make tests
+
+      - name: Cross-Compile for BeagleBone Black (ARMv7-A armhf)
+        run: |
+          make clean
+          make CC=arm-linux-gnueabihf-gcc
+          file bin/gateway_collector bin/gateway_uploader bin/gatewayctl | grep "ELF 32-bit"
+          make clean
