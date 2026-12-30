@@ -1,0 +1,28 @@
+# Compiled artifacts
+build/
+bin/
+*.o
+*.d
+*.a
+*.so
+*.out
+*.exe
+gateway_collector
+gateway_uploader
+gatewayctl
+test_*
+
+# Runtime SQLite / WAL / IPC / Logs
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sock
+*.pid
+*.log
+
+# IDE / OS
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
